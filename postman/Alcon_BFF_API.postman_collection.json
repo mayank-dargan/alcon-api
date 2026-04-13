@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "a1c0n-bff-api-0002",
+    "name": "Alcon BFF API",
+    "description": "FastAPI BFF - Form Submissions with DynamoDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8000"},
+    {"key": "requestId", "value": "REQ-20260408-0001"}
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Submissions",
+      "item": [
+        {
+          "name": "Submit Form",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"form_id\": \"1\",\n  \"form_name\": \"Service Request Form\",\n  \"submission_date\": \"2026-04-08T08:09:15.069Z\",\n  \"submitted_by\": \"mayank\",\n  \"form_data\": {\n    \"request_id\": \"REQ-2024-001\",\n    \"request_secondary_id\": \"REQ-2024-002\",\n    \"request_title\": \"123345\",\n    \"request_date\": \"2026-04-23\",\n    \"category\": \"Feature Request\",\n    \"priority\": \"Low\",\n    \"full_name\": \"Mayank\",\n    \"email_address\": \"mayankdargan007@gmail.com\",\n    \"department\": \"Sales\",\n    \"assigned_to\": \"test\",\n    \"status\": \"Open\"\n  }\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "{{baseUrl}}/submit-request", "host": ["{{baseUrl}}"], "path": ["submit-request"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Submissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/request", "host": ["{{baseUrl}}"], "path": ["request"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Submissions by User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/request?user_id=mayank",
+              "host": ["{{baseUrl}}"],
+              "path": ["request"],
+              "query": [{"key": "user_id", "value": "mayank"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Submission by Request ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "{{baseUrl}}/request/{{requestId}}", "host": ["{{baseUrl}}"], "path": ["request", "{{requestId}}"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Submission",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Approved\",\n  \"approved_by\": \"admin_user\",\n  \"comments\": \"Looks good, approved.\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "{{baseUrl}}/request/{{requestId}}/status", "host": ["{{baseUrl}}"], "path": ["request", "{{requestId}}", "status"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Submission",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Rejected\",\n  \"approved_by\": \"admin_user\",\n  \"comments\": \"Incomplete information.\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "url": {"raw": "{{baseUrl}}/request/{{requestId}}/status", "host": ["{{baseUrl}}"], "path": ["request", "{{requestId}}", "status"]}
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
